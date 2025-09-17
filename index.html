@@ -1,267 +1,233 @@
-<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
-<html>
+<html lang="pt-br">
 <head>
-  <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
-  <meta http-equiv="Content-Style-Type" content="text/css">
-  <title></title>
-  <meta name="Generator" content="Cocoa HTML Writer">
-  <meta name="CocoaVersion" content="2487.6">
-  <style type="text/css">
-    p.p1 {margin: 0.0px 0.0px 0.0px 0.0px; font: 14.0px Menlo; color: #4689cc; -webkit-text-stroke: #4689cc}
-    p.p2 {margin: 0.0px 0.0px 0.0px 0.0px; font: 14.0px Menlo; color: #c27e65; -webkit-text-stroke: #c27e65}
-    p.p3 {margin: 0.0px 0.0px 0.0px 0.0px; font: 14.0px Menlo; color: #8cd3fe; -webkit-text-stroke: #8cd3fe}
-    p.p4 {margin: 0.0px 0.0px 0.0px 0.0px; font: 14.0px Menlo; color: #cacaca; -webkit-text-stroke: #cacaca}
-    p.p5 {margin: 0.0px 0.0px 0.0px 0.0px; font: 14.0px Menlo; color: #cacaca; -webkit-text-stroke: #cacaca; min-height: 16.0px}
-    p.p6 {margin: 0.0px 0.0px 0.0px 0.0px; font: 14.0px Menlo; color: #6d7378; -webkit-text-stroke: #6d7378}
-    p.p7 {margin: 0.0px 0.0px 0.0px 0.0px; font: 14.0px Menlo; color: #71c083; -webkit-text-stroke: #71c083}
-    span.s1 {font-kerning: none; background-color: #171818}
-    span.s2 {font-kerning: none; color: #8cd3fe; background-color: #171818; -webkit-text-stroke: 0px #8cd3fe}
-    span.s3 {font-kerning: none; color: #6d6d6d; background-color: #171818; -webkit-text-stroke: 0px #6d6d6d}
-    span.s4 {font-kerning: none; color: #4689cc; background-color: #171818; -webkit-text-stroke: 0px #4689cc}
-    span.s5 {font-kerning: none; color: #cacaca; background-color: #171818; -webkit-text-stroke: 0px #cacaca}
-    span.s6 {font-kerning: none; color: #c27e65; background-color: #171818; -webkit-text-stroke: 0px #c27e65}
-    span.s7 {font-kerning: none}
-    span.s8 {font-kerning: none; color: #d4d4d4; background-color: #171818; -webkit-text-stroke: 0px #d4d4d4}
-    span.s9 {font-kerning: none; color: #71c083; background-color: #171818; -webkit-text-stroke: 0px #71c083}
-    span.s10 {font-kerning: none; color: #6d7378; background-color: #171818; -webkit-text-stroke: 0px #6d7378}
-    span.s11 {font-kerning: none; color: #a7c598; background-color: #171818; -webkit-text-stroke: 0px #a7c598}
-    span.s12 {font-kerning: none; color: #b76ff7; background-color: #171818; -webkit-text-stroke: 0px #b76ff7}
-  </style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Culture Labs - Nosso Portfólio de Serviços</title>
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Google Fonts: Poppins & Lato -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&family=Poppins:wght@600;700&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" xintegrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+    <style>
+        /* Estilos personalizados e animação do card */
+
+        /* Estilo base para o corpo da página */
+        body {
+            font-family: 'Lato', sans-serif;
+            background-color: #f8fafc; /* cinza bem claro */
+        }
+
+        /* Estilo para os títulos */
+        h1, h2, h3 {
+            font-family: 'Poppins', sans-serif;
+        }
+
+        /* ----- Animação de Virar o Card ----- */
+        
+        /* O container principal do card, define a perspectiva 3D */
+        .card-container {
+            perspective: 1000px;
+        }
+
+        /* O container interno que efetivamente vira */
+        .card-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            transition: transform 0.7s;
+            transform-style: preserve-3d;
+        }
+        
+        /* Aplica a rotação quando a classe .is-flipped é adicionada via JS */
+        .card-container.is-flipped .card-inner {
+            transform: rotateY(180deg);
+        }
+
+        /* Estilos para a frente e o verso do card */
+        .card-front,
+        .card-back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            -webkit-backface-visibility: hidden; /* Safari */
+            backface-visibility: hidden;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            border-radius: 0.75rem; /* cantos arredondados */
+            padding: 1.5rem;
+            text-align: center;
+        }
+        
+        /* O verso do card começa virado */
+        .card-back {
+            transform: rotateY(180deg);
+        }
+    </style>
+    
+    <script>
+        // Configuração personalizada do Tailwind CSS com a sua paleta de cores
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'cl-light-blue': '#82A1B9',
+                        'cl-medium-blue': '#41729F',
+                        'cl-dark-blue': '#274472',
+                        'cl-purple': '#584B83',
+                        'cl-pink': '#C36B89',
+                    }
+                }
+            }
+        }
+    </script>
 </head>
-<body>
-<p class="p1"><span class="s1">&lt;!DOCTYPE</span><span class="s2"> html</span><span class="s1">&gt;</span></p>
-<p class="p2"><span class="s3">&lt;</span><span class="s4">html</span><span class="s5"> </span><span class="s2">lang</span><span class="s3">=</span><span class="s1">"pt-br"</span><span class="s3">&gt;</span></p>
-<p class="p1"><span class="s3">&lt;</span><span class="s1">head</span><span class="s3">&gt;</span></p>
-<p class="p3"><span class="s5"><span class="Apple-converted-space">    </span></span><span class="s3">&lt;</span><span class="s4">meta</span><span class="s5"> </span><span class="s1">charset</span><span class="s3">=</span><span class="s6">"UTF-8"</span><span class="s3">&gt;</span></p>
-<p class="p2"><span class="s5"><span class="Apple-converted-space">    </span></span><span class="s3">&lt;</span><span class="s4">meta</span><span class="s5"> </span><span class="s2">name</span><span class="s3">=</span><span class="s1">"viewport"</span><span class="s5"> </span><span class="s2">content</span><span class="s3">=</span><span class="s1">"width=device-width, initial-scale=1.0"</span><span class="s3">&gt;</span></p>
-<p class="p4"><span class="s1"><span class="Apple-converted-space">    </span></span><span class="s3">&lt;</span><span class="s4">title</span><span class="s3">&gt;</span><span class="s1">Culture Labs - Nosso Portfólio de Serviços</span><span class="s3">&lt;/</span><span class="s4">title</span><span class="s3">&gt;</span></p>
-<p class="p5"><span class="s7"></span><br></p>
-<p class="p6"><span class="s5"><span class="Apple-converted-space">    </span></span><span class="s1">&lt;!-- Tailwind CSS --&gt;</span></p>
-<p class="p2"><span class="s5"><span class="Apple-converted-space">    </span></span><span class="s3">&lt;</span><span class="s4">script</span><span class="s5"> </span><span class="s2">src</span><span class="s3">=</span><span class="s1">"https://cdn.tailwindcss.com"</span><span class="s3">&gt;&lt;/</span><span class="s4">script</span><span class="s3">&gt;</span></p>
-<p class="p5"><span class="s7"></span><br></p>
-<p class="p6"><span class="s5"><span class="Apple-converted-space">    </span></span><span class="s1">&lt;!-- Google Fonts: Poppins &amp; Lato --&gt;</span></p>
-<p class="p2"><span class="s5"><span class="Apple-converted-space">    </span></span><span class="s3">&lt;</span><span class="s4">link</span><span class="s5"> </span><span class="s2">rel</span><span class="s3">=</span><span class="s1">"preconnect"</span><span class="s5"> </span><span class="s2">href</span><span class="s3">=</span><span class="s1">"https://fonts.googleapis.com"</span><span class="s3">&gt;</span></p>
-<p class="p2"><span class="s5"><span class="Apple-converted-space">    </span></span><span class="s3">&lt;</span><span class="s4">link</span><span class="s5"> </span><span class="s2">rel</span><span class="s3">=</span><span class="s1">"preconnect"</span><span class="s5"> </span><span class="s2">href</span><span class="s3">=</span><span class="s1">"https://fonts.gstatic.com"</span><span class="s5"> </span><span class="s2">crossorigin</span><span class="s3">&gt;</span></p>
-<p class="p2"><span class="s5"><span class="Apple-converted-space">    </span></span><span class="s3">&lt;</span><span class="s4">link</span><span class="s5"> </span><span class="s2">href</span><span class="s3">=</span><span class="s1">"https://fonts.googleapis.com/css2?family=Lato:wght@400;700&amp;family=Poppins:wght@600;700&amp;display=swap"</span><span class="s5"> </span><span class="s2">rel</span><span class="s3">=</span><span class="s1">"stylesheet"</span><span class="s3">&gt;</span></p>
-<p class="p5"><span class="s1"><span class="Apple-converted-space">    </span></span></p>
-<p class="p6"><span class="s5"><span class="Apple-converted-space">    </span></span><span class="s1">&lt;!-- Font Awesome for Icons --&gt;</span></p>
-<p class="p2"><span class="s5"><span class="Apple-converted-space">    </span></span><span class="s3">&lt;</span><span class="s4">link</span><span class="s5"> </span><span class="s2">rel</span><span class="s3">=</span><span class="s1">"stylesheet"</span><span class="s5"> </span><span class="s2">href</span><span class="s3">=</span><span class="s1">"https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"</span><span class="s5"> </span><span class="s2">xintegrity</span><span class="s3">=</span><span class="s1">"sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA=="</span><span class="s5"> </span><span class="s2">crossorigin</span><span class="s3">=</span><span class="s1">"anonymous"</span><span class="s5"> </span><span class="s2">referrerpolicy</span><span class="s3">=</span><span class="s1">"no-referrer"</span><span class="s5"> </span><span class="s3">/&gt;</span></p>
-<p class="p5"><span class="s7"></span><br></p>
-<p class="p1"><span class="s5"><span class="Apple-converted-space">    </span></span><span class="s3">&lt;</span><span class="s1">style</span><span class="s3">&gt;</span></p>
-<p class="p6"><span class="s5"><span class="Apple-converted-space">        </span></span><span class="s1">/* Estilos personalizados e animação do card */</span></p>
-<p class="p5"><span class="s7"></span><br></p>
-<p class="p6"><span class="s5"><span class="Apple-converted-space">        </span></span><span class="s1">/* Estilo base para o corpo da página */</span></p>
-<p class="p4"><span class="s1"><span class="Apple-converted-space">        </span></span><span class="s4">body</span><span class="s1"> </span><span class="s8">{</span></p>
-<p class="p4"><span class="s1"><span class="Apple-converted-space">            </span></span><span class="s2">font-family:</span><span class="s1"> </span><span class="s9">'Lato'</span><span class="s8">,</span><span class="s1"> </span><span class="s6">sans-serif</span><span class="s8">;</span></p>
-<p class="p4"><span class="s1"><span class="Apple-converted-space">            </span></span><span class="s2">background-color:</span><span class="s1"> #f8fafc</span><span class="s8">;</span><span class="s1"> </span><span class="s10">/* cinza bem claro */</span></p>
-<p class="p4"><span class="s1"><span class="Apple-converted-space">        </span></span><span class="s8">}</span></p>
-<p class="p5"><span class="s7"></span><br></p>
-<p class="p6"><span class="s5"><span class="Apple-converted-space">        </span></span><span class="s1">/* Estilo para os títulos */</span></p>
-<p class="p4"><span class="s1"><span class="Apple-converted-space">        </span></span><span class="s4">h1</span><span class="s8">,</span><span class="s1"> </span><span class="s4">h2</span><span class="s8">,</span><span class="s1"> </span><span class="s4">h3</span><span class="s1"> </span><span class="s8">{</span></p>
-<p class="p4"><span class="s1"><span class="Apple-converted-space">            </span></span><span class="s2">font-family:</span><span class="s1"> </span><span class="s9">'Poppins'</span><span class="s8">,</span><span class="s1"> </span><span class="s6">sans-serif</span><span class="s8">;</span></p>
-<p class="p4"><span class="s1"><span class="Apple-converted-space">        </span></span><span class="s8">}</span></p>
-<p class="p5"><span class="s7"></span><br></p>
-<p class="p6"><span class="s5"><span class="Apple-converted-space">        </span></span><span class="s1">/* ----- Animação de Virar o Card ----- */</span></p>
-<p class="p5"><span class="s1"><span class="Apple-converted-space">        </span></span></p>
-<p class="p6"><span class="s5"><span class="Apple-converted-space">        </span></span><span class="s1">/* O container principal do card, define a perspectiva 3D */</span></p>
-<p class="p1"><span class="s5"><span class="Apple-converted-space">        </span></span><span class="s1">.card-container</span><span class="s5"> </span><span class="s8">{</span></p>
-<p class="p4"><span class="s1"><span class="Apple-converted-space">            </span></span><span class="s2">perspective:</span><span class="s1"> </span><span class="s11">1000px</span><span class="s8">;</span></p>
-<p class="p4"><span class="s1"><span class="Apple-converted-space">        </span></span><span class="s8">}</span></p>
-<p class="p5"><span class="s7"></span><br></p>
-<p class="p6"><span class="s5"><span class="Apple-converted-space">        </span></span><span class="s1">/* O container interno que efetivamente vira */</span></p>
-<p class="p1"><span class="s5"><span class="Apple-converted-space">        </span></span><span class="s1">.card-inner</span><span class="s5"> </span><span class="s8">{</span></p>
-<p class="p4"><span class="s1"><span class="Apple-converted-space">            </span></span><span class="s2">position:</span><span class="s1"> </span><span class="s6">relative</span><span class="s8">;</span></p>
-<p class="p4"><span class="s1"><span class="Apple-converted-space">            </span></span><span class="s2">width:</span><span class="s1"> </span><span class="s11">100%</span><span class="s8">;</span></p>
-<p class="p4"><span class="s1"><span class="Apple-converted-space">            </span></span><span class="s2">height:</span><span class="s1"> </span><span class="s11">100%</span><span class="s8">;</span></p>
-<p class="p4"><span class="s1"><span class="Apple-converted-space">            </span></span><span class="s2">transition:</span><span class="s1"> </span><span class="s6">transform</span><span class="s1"> </span><span class="s11">0.7s</span><span class="s8">;</span></p>
-<p class="p3"><span class="s5"><span class="Apple-converted-space">            </span></span><span class="s1">transform-style:</span><span class="s5"> </span><span class="s6">preserve-3d</span><span class="s8">;</span></p>
-<p class="p4"><span class="s1"><span class="Apple-converted-space">        </span></span><span class="s8">}</span></p>
-<p class="p5"><span class="s1"><span class="Apple-converted-space">        </span></span></p>
-<p class="p6"><span class="s5"><span class="Apple-converted-space">        </span></span><span class="s1">/* Aplica a rotação quando a classe .is-flipped é adicionada via JS */</span></p>
-<p class="p1"><span class="s5"><span class="Apple-converted-space">        </span></span><span class="s1">.card-container.is-flipped</span><span class="s5"> </span><span class="s1">.card-inner</span><span class="s5"> </span><span class="s8">{</span></p>
-<p class="p4"><span class="s1"><span class="Apple-converted-space">            </span></span><span class="s2">transform:</span><span class="s1"> </span><span class="s6">rotateY(</span><span class="s11">180deg</span><span class="s6">)</span><span class="s8">;</span></p>
-<p class="p4"><span class="s1"><span class="Apple-converted-space">        </span></span><span class="s8">}</span></p>
-<p class="p5"><span class="s7"></span><br></p>
-<p class="p6"><span class="s5"><span class="Apple-converted-space">        </span></span><span class="s1">/* Estilos para a frente e o verso do card */</span></p>
-<p class="p1"><span class="s5"><span class="Apple-converted-space">        </span></span><span class="s1">.card-front</span><span class="s8">,</span></p>
-<p class="p1"><span class="s5"><span class="Apple-converted-space">        </span></span><span class="s1">.card-back</span><span class="s5"> </span><span class="s8">{</span></p>
-<p class="p4"><span class="s1"><span class="Apple-converted-space">            </span></span><span class="s2">position:</span><span class="s1"> </span><span class="s6">absolute</span><span class="s8">;</span></p>
-<p class="p4"><span class="s1"><span class="Apple-converted-space">            </span></span><span class="s2">width:</span><span class="s1"> </span><span class="s11">100%</span><span class="s8">;</span></p>
-<p class="p4"><span class="s1"><span class="Apple-converted-space">            </span></span><span class="s2">height:</span><span class="s1"> </span><span class="s11">100%</span><span class="s8">;</span></p>
-<p class="p3"><span class="s5"><span class="Apple-converted-space">            </span></span><span class="s1">-webkit-backface-visibility:</span><span class="s5"> </span><span class="s6">hidden</span><span class="s8">;</span><span class="s5"> </span><span class="s10">/* Safari */</span></p>
-<p class="p3"><span class="s5"><span class="Apple-converted-space">            </span></span><span class="s1">backface-visibility:</span><span class="s5"> </span><span class="s6">hidden</span><span class="s8">;</span></p>
-<p class="p4"><span class="s1"><span class="Apple-converted-space">            </span></span><span class="s2">display:</span><span class="s1"> </span><span class="s6">flex</span><span class="s8">;</span></p>
-<p class="p3"><span class="s5"><span class="Apple-converted-space">            </span></span><span class="s1">flex-direction:</span><span class="s5"> </span><span class="s6">column</span><span class="s8">;</span></p>
-<p class="p3"><span class="s5"><span class="Apple-converted-space">            </span></span><span class="s1">justify-content:</span><span class="s5"> </span><span class="s6">center</span><span class="s8">;</span></p>
-<p class="p4"><span class="s1"><span class="Apple-converted-space">            </span></span><span class="s2">align-items:</span><span class="s1"> </span><span class="s6">center</span><span class="s8">;</span></p>
-<p class="p6"><span class="s5"><span class="Apple-converted-space">            </span></span><span class="s2">border-radius:</span><span class="s5"> </span><span class="s11">0.75rem</span><span class="s8">;</span><span class="s5"> </span><span class="s1">/* cantos arredondados */</span></p>
-<p class="p4"><span class="s1"><span class="Apple-converted-space">            </span></span><span class="s2">padding:</span><span class="s1"> </span><span class="s11">1.5rem</span><span class="s8">;</span></p>
-<p class="p4"><span class="s1"><span class="Apple-converted-space">            </span></span><span class="s2">text-align:</span><span class="s1"> </span><span class="s6">center</span><span class="s8">;</span></p>
-<p class="p4"><span class="s1"><span class="Apple-converted-space">        </span></span><span class="s8">}</span></p>
-<p class="p5"><span class="s1"><span class="Apple-converted-space">        </span></span></p>
-<p class="p6"><span class="s5"><span class="Apple-converted-space">        </span></span><span class="s1">/* O verso do card começa virado */</span></p>
-<p class="p1"><span class="s5"><span class="Apple-converted-space">        </span></span><span class="s1">.card-back</span><span class="s5"> </span><span class="s8">{</span></p>
-<p class="p4"><span class="s1"><span class="Apple-converted-space">            </span></span><span class="s2">transform:</span><span class="s1"> </span><span class="s6">rotateY(</span><span class="s11">180deg</span><span class="s6">)</span><span class="s8">;</span></p>
-<p class="p4"><span class="s1"><span class="Apple-converted-space">        </span></span><span class="s8">}</span></p>
-<p class="p1"><span class="s5"><span class="Apple-converted-space">    </span></span><span class="s3">&lt;/</span><span class="s1">style</span><span class="s3">&gt;</span></p>
-<p class="p5"><span class="s1"><span class="Apple-converted-space">    </span></span></p>
-<p class="p1"><span class="s5"><span class="Apple-converted-space">    </span></span><span class="s3">&lt;</span><span class="s1">script</span><span class="s3">&gt;</span></p>
-<p class="p6"><span class="s5"><span class="Apple-converted-space">        </span></span><span class="s1">// Configuração personalizada do Tailwind CSS com a sua paleta de cores</span></p>
-<p class="p4"><span class="s1"><span class="Apple-converted-space">        </span>tailwind</span><span class="s8">.</span><span class="s1">config </span><span class="s8">=</span><span class="s1"> </span><span class="s8">{</span></p>
-<p class="p4"><span class="s1"><span class="Apple-converted-space">            </span>theme</span><span class="s8">:</span><span class="s1"> </span><span class="s8">{</span></p>
-<p class="p4"><span class="s1"><span class="Apple-converted-space">                </span>extend</span><span class="s8">:</span><span class="s1"> </span><span class="s8">{</span></p>
-<p class="p4"><span class="s1"><span class="Apple-converted-space">                    </span>colors</span><span class="s8">:</span><span class="s1"> </span><span class="s8">{</span></p>
-<p class="p4"><span class="s1"><span class="Apple-converted-space">                        </span></span><span class="s9">'cl-light-blue'</span><span class="s8">:</span><span class="s1"> </span><span class="s9">'#82A1B9'</span><span class="s8">,</span></p>
-<p class="p4"><span class="s1"><span class="Apple-converted-space">                        </span></span><span class="s9">'cl-medium-blue'</span><span class="s8">:</span><span class="s1"> </span><span class="s9">'#41729F'</span><span class="s8">,</span></p>
-<p class="p4"><span class="s1"><span class="Apple-converted-space">                        </span></span><span class="s9">'cl-dark-blue'</span><span class="s8">:</span><span class="s1"> </span><span class="s9">'#274472'</span><span class="s8">,</span></p>
-<p class="p4"><span class="s1"><span class="Apple-converted-space">                        </span></span><span class="s9">'cl-purple'</span><span class="s8">:</span><span class="s1"> </span><span class="s9">'#584B83'</span><span class="s8">,</span></p>
-<p class="p4"><span class="s1"><span class="Apple-converted-space">                        </span></span><span class="s9">'cl-pink'</span><span class="s8">:</span><span class="s1"> </span><span class="s9">'#C36B89'</span><span class="s8">,</span></p>
-<p class="p4"><span class="s1"><span class="Apple-converted-space">                    </span></span><span class="s8">}</span></p>
-<p class="p4"><span class="s1"><span class="Apple-converted-space">                </span></span><span class="s8">}</span></p>
-<p class="p4"><span class="s1"><span class="Apple-converted-space">            </span></span><span class="s8">}</span></p>
-<p class="p4"><span class="s1"><span class="Apple-converted-space">        </span></span><span class="s8">}</span></p>
-<p class="p1"><span class="s5"><span class="Apple-converted-space">    </span></span><span class="s3">&lt;/</span><span class="s1">script</span><span class="s3">&gt;</span></p>
-<p class="p1"><span class="s3">&lt;/</span><span class="s1">head</span><span class="s3">&gt;</span></p>
-<p class="p2"><span class="s3">&lt;</span><span class="s4">body</span><span class="s5"> </span><span class="s2">class</span><span class="s3">=</span><span class="s1">"text-cl-dark-blue antialiased"</span><span class="s3">&gt;</span></p>
-<p class="p5"><span class="s7"></span><br></p>
-<p class="p6"><span class="s5"><span class="Apple-converted-space">    </span></span><span class="s1">&lt;!-- Cabeçalho --&gt;</span></p>
-<p class="p2"><span class="s5"><span class="Apple-converted-space">    </span></span><span class="s3">&lt;</span><span class="s4">header</span><span class="s5"> </span><span class="s2">class</span><span class="s3">=</span><span class="s1">"bg-white shadow-sm sticky top-0 z-50"</span><span class="s3">&gt;</span></p>
-<p class="p2"><span class="s5"><span class="Apple-converted-space">        </span></span><span class="s3">&lt;</span><span class="s4">nav</span><span class="s5"> </span><span class="s2">class</span><span class="s3">=</span><span class="s1">"container mx-auto px-6 py-4 flex justify-between items-center"</span><span class="s3">&gt;</span></p>
-<p class="p4"><span class="s1"><span class="Apple-converted-space">            </span></span><span class="s3">&lt;</span><span class="s4">div</span><span class="s3">&gt;</span></p>
-<p class="p6"><span class="s5"><span class="Apple-converted-space">                </span></span><span class="s1">&lt;!-- IMPORTANTE: Substitua 'LOGO CULTURE LABS.png' pelo link público do seu logo --&gt;</span></p>
-<p class="p2"><span class="s5"><span class="Apple-converted-space">                </span></span><span class="s3">&lt;</span><span class="s4">img</span><span class="s5"> </span><span class="s2">src</span><span class="s3">=</span><span class="s1">"https://i.imgur.com/973nS0P.png"</span><span class="s5"> </span><span class="s2">alt</span><span class="s3">=</span><span class="s1">"Logo Culture Labs"</span><span class="s5"> </span><span class="s2">class</span><span class="s3">=</span><span class="s1">"h-10"</span><span class="s3">&gt;</span></p>
-<p class="p4"><span class="s1"><span class="Apple-converted-space">            </span></span><span class="s3">&lt;/</span><span class="s4">div</span><span class="s3">&gt;</span></p>
-<p class="p2"><span class="s5"><span class="Apple-converted-space">            </span></span><span class="s3">&lt;</span><span class="s4">div</span><span class="s5"> </span><span class="s2">class</span><span class="s3">=</span><span class="s1">"hidden md:flex space-x-8"</span><span class="s3">&gt;</span></p>
-<p class="p2"><span class="s5"><span class="Apple-converted-space">                </span></span><span class="s3">&lt;</span><span class="s4">a</span><span class="s5"> </span><span class="s2">href</span><span class="s3">=</span><span class="s1">"#"</span><span class="s5"> </span><span class="s2">class</span><span class="s3">=</span><span class="s1">"text-gray-600 hover:text-cl-purple transition-colors"</span><span class="s3">&gt;</span><span class="s5">Início</span><span class="s3">&lt;/</span><span class="s4">a</span><span class="s3">&gt;</span></p>
-<p class="p2"><span class="s5"><span class="Apple-converted-space">                </span></span><span class="s3">&lt;</span><span class="s4">a</span><span class="s5"> </span><span class="s2">href</span><span class="s3">=</span><span class="s1">"#"</span><span class="s5"> </span><span class="s2">class</span><span class="s3">=</span><span class="s1">"text-cl-purple font-bold"</span><span class="s3">&gt;</span><span class="s5">Serviços</span><span class="s3">&lt;/</span><span class="s4">a</span><span class="s3">&gt;</span></p>
-<p class="p2"><span class="s5"><span class="Apple-converted-space">                </span></span><span class="s3">&lt;</span><span class="s4">a</span><span class="s5"> </span><span class="s2">href</span><span class="s3">=</span><span class="s1">"#"</span><span class="s5"> </span><span class="s2">class</span><span class="s3">=</span><span class="s1">"text-gray-600 hover:text-cl-purple transition-colors"</span><span class="s3">&gt;</span><span class="s5">Sobre Nós</span><span class="s3">&lt;/</span><span class="s4">a</span><span class="s3">&gt;</span></p>
-<p class="p2"><span class="s5"><span class="Apple-converted-space">                </span></span><span class="s3">&lt;</span><span class="s4">a</span><span class="s5"> </span><span class="s2">href</span><span class="s3">=</span><span class="s1">"#"</span><span class="s5"> </span><span class="s2">class</span><span class="s3">=</span><span class="s1">"text-gray-600 hover:text-cl-purple transition-colors"</span><span class="s3">&gt;</span><span class="s5">Contato</span><span class="s3">&lt;/</span><span class="s4">a</span><span class="s3">&gt;</span></p>
-<p class="p4"><span class="s1"><span class="Apple-converted-space">            </span></span><span class="s3">&lt;/</span><span class="s4">div</span><span class="s3">&gt;</span></p>
-<p class="p4"><span class="s1"><span class="Apple-converted-space">            </span></span><span class="s3">&lt;</span><span class="s4">div</span><span class="s1"> </span><span class="s2">class</span><span class="s3">=</span><span class="s6">"md:hidden"</span><span class="s3">&gt;</span></p>
-<p class="p2"><span class="s5"><span class="Apple-converted-space">                </span></span><span class="s3">&lt;</span><span class="s4">button</span><span class="s5"> </span><span class="s2">class</span><span class="s3">=</span><span class="s1">"text-cl-dark-blue"</span><span class="s3">&gt;</span></p>
-<p class="p4"><span class="s1"><span class="Apple-converted-space">                    </span></span><span class="s3">&lt;</span><span class="s4">i</span><span class="s1"> </span><span class="s2">class</span><span class="s3">=</span><span class="s6">"fas fa-bars fa-xl"</span><span class="s3">&gt;&lt;/</span><span class="s4">i</span><span class="s3">&gt;</span></p>
-<p class="p4"><span class="s1"><span class="Apple-converted-space">                </span></span><span class="s3">&lt;/</span><span class="s4">button</span><span class="s3">&gt;</span></p>
-<p class="p4"><span class="s1"><span class="Apple-converted-space">            </span></span><span class="s3">&lt;/</span><span class="s4">div</span><span class="s3">&gt;</span></p>
-<p class="p4"><span class="s1"><span class="Apple-converted-space">        </span></span><span class="s3">&lt;/</span><span class="s4">nav</span><span class="s3">&gt;</span></p>
-<p class="p1"><span class="s5"><span class="Apple-converted-space">    </span></span><span class="s3">&lt;/</span><span class="s1">header</span><span class="s3">&gt;</span></p>
-<p class="p5"><span class="s7"></span><br></p>
-<p class="p6"><span class="s5"><span class="Apple-converted-space">    </span></span><span class="s1">&lt;!-- Conteúdo Principal --&gt;</span></p>
-<p class="p2"><span class="s5"><span class="Apple-converted-space">    </span></span><span class="s3">&lt;</span><span class="s4">main</span><span class="s5"> </span><span class="s2">class</span><span class="s3">=</span><span class="s1">"container mx-auto px-6 py-12 md:py-20"</span><span class="s3">&gt;</span></p>
-<p class="p6"><span class="s5"><span class="Apple-converted-space">        </span></span><span class="s1">&lt;!-- Seção de Título --&gt;</span></p>
-<p class="p2"><span class="s5"><span class="Apple-converted-space">        </span></span><span class="s3">&lt;</span><span class="s4">section</span><span class="s5"> </span><span class="s2">class</span><span class="s3">=</span><span class="s1">"text-center max-w-4xl mx-auto"</span><span class="s3">&gt;</span></p>
-<p class="p2"><span class="s5"><span class="Apple-converted-space">            </span></span><span class="s3">&lt;</span><span class="s4">h1</span><span class="s5"> </span><span class="s2">class</span><span class="s3">=</span><span class="s1">"text-4xl md:text-5xl font-bold text-cl-dark-blue leading-tight"</span><span class="s3">&gt;</span><span class="s5">Nosso Portfólio de Serviços</span><span class="s3">&lt;/</span><span class="s4">h1</span><span class="s3">&gt;</span></p>
-<p class="p4"><span class="s1"><span class="Apple-converted-space">            </span></span><span class="s3">&lt;</span><span class="s4">p</span><span class="s1"> </span><span class="s2">class</span><span class="s3">=</span><span class="s6">"mt-4 text-lg text-gray-700"</span><span class="s3">&gt;</span><span class="s1">Nossos serviços unem estratégia de marca, design cultural e desenvolvimento de talentos para aumentar a geração de valor do seu negócio, de dentro para fora.</span><span class="s3">&lt;/</span><span class="s4">p</span><span class="s3">&gt;</span></p>
-<p class="p4"><span class="s1"><span class="Apple-converted-space">            </span></span><span class="s3">&lt;</span><span class="s4">p</span><span class="s1"> </span><span class="s2">class</span><span class="s3">=</span><span class="s6">"mt-4 text-gray-600"</span><span class="s3">&gt;</span><span class="s1">Na Culture Labs, nós desenvolvemos marcas que vivem sua promessa, culturas que fazem o trabalho fluir e experiências de aprendizagem que promovem a inovação constante.</span><span class="s3">&lt;/</span><span class="s4">p</span><span class="s3">&gt;</span></p>
-<p class="p4"><span class="s1"><span class="Apple-converted-space">        </span></span><span class="s3">&lt;/</span><span class="s4">section</span><span class="s3">&gt;</span></p>
-<p class="p5"><span class="s7"></span><br></p>
-<p class="p6"><span class="s5"><span class="Apple-converted-space">        </span></span><span class="s1">&lt;!-- Catálogo de Serviços - Grade de Cards --&gt;</span></p>
-<p class="p4"><span class="s1"><span class="Apple-converted-space">        </span></span><span class="s3">&lt;</span><span class="s4">section</span><span class="s1"> </span><span class="s2">class</span><span class="s3">=</span><span class="s6">"mt-16"</span><span class="s3">&gt;</span></p>
-<p class="p2"><span class="s5"><span class="Apple-converted-space">            </span></span><span class="s3">&lt;</span><span class="s4">div</span><span class="s5"> </span><span class="s2">id</span><span class="s3">=</span><span class="s1">"services-grid"</span><span class="s5"> </span><span class="s2">class</span><span class="s3">=</span><span class="s1">"grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8"</span><span class="s3">&gt;</span></p>
-<p class="p6"><span class="s5"><span class="Apple-converted-space">                </span></span><span class="s1">&lt;!-- Os cards serão inseridos aqui pelo JavaScript --&gt;</span></p>
-<p class="p4"><span class="s1"><span class="Apple-converted-space">            </span></span><span class="s3">&lt;/</span><span class="s4">div</span><span class="s3">&gt;</span></p>
-<p class="p4"><span class="s1"><span class="Apple-converted-space">        </span></span><span class="s3">&lt;/</span><span class="s4">section</span><span class="s3">&gt;</span></p>
-<p class="p4"><span class="s1"><span class="Apple-converted-space">    </span></span><span class="s3">&lt;/</span><span class="s4">main</span><span class="s3">&gt;</span></p>
-<p class="p5"><span class="s7"></span><br></p>
-<p class="p6"><span class="s5"><span class="Apple-converted-space">    </span></span><span class="s1">&lt;!-- Rodapé --&gt;</span></p>
-<p class="p2"><span class="s5"><span class="Apple-converted-space">    </span></span><span class="s3">&lt;</span><span class="s4">footer</span><span class="s5"> </span><span class="s2">class</span><span class="s3">=</span><span class="s1">"bg-cl-dark-blue text-white mt-20"</span><span class="s3">&gt;</span></p>
-<p class="p2"><span class="s5"><span class="Apple-converted-space">        </span></span><span class="s3">&lt;</span><span class="s4">div</span><span class="s5"> </span><span class="s2">class</span><span class="s3">=</span><span class="s1">"container mx-auto px-6 py-8 text-center"</span><span class="s3">&gt;</span></p>
-<p class="p4"><span class="s1"><span class="Apple-converted-space">            </span></span><span class="s3">&lt;</span><span class="s4">p</span><span class="s3">&gt;</span><span class="s1">&amp;copy; 2024 Culture Labs. Todos os direitos reservados.</span><span class="s3">&lt;/</span><span class="s4">p</span><span class="s3">&gt;</span></p>
-<p class="p4"><span class="s1"><span class="Apple-converted-space">        </span></span><span class="s3">&lt;/</span><span class="s4">div</span><span class="s3">&gt;</span></p>
-<p class="p1"><span class="s5"><span class="Apple-converted-space">    </span></span><span class="s3">&lt;/</span><span class="s1">footer</span><span class="s3">&gt;</span></p>
-<p class="p5"><span class="s7"></span><br></p>
-<p class="p5"><span class="s7"></span><br></p>
-<p class="p1"><span class="s5"><span class="Apple-converted-space">    </span></span><span class="s3">&lt;</span><span class="s1">script</span><span class="s3">&gt;</span></p>
-<p class="p6"><span class="s5"><span class="Apple-converted-space">        </span></span><span class="s1">// --- Dados dos Serviços ---</span></p>
-<p class="p4"><span class="s1"><span class="Apple-converted-space">        </span></span><span class="s12">const</span><span class="s1"> services </span><span class="s8">=</span><span class="s1"> </span><span class="s8">[</span></p>
-<p class="p4"><span class="s1"><span class="Apple-converted-space">            </span></span><span class="s8">{</span><span class="s1"><span class="Apple-converted-space"> </span></span></p>
-<p class="p7"><span class="s5"><span class="Apple-converted-space">                </span>icon</span><span class="s8">:</span><span class="s5"> </span><span class="s1">'fa-magnifying-glass-chart'</span><span class="s8">,</span></p>
-<p class="p7"><span class="s5"><span class="Apple-converted-space">                </span>title</span><span class="s8">:</span><span class="s5"> </span><span class="s1">'Investigação Cultural e Mapeamento Organizacional'</span><span class="s8">,</span></p>
-<p class="p7"><span class="s5"><span class="Apple-converted-space">                </span>details</span><span class="s8">:</span><span class="s5"> </span><span class="s1">'assessment online personalizado; entrevistas; grupos focais; e análise de documentos internos e relatórios.'</span><span class="s5"><span class="Apple-converted-space"> </span></span></p>
-<p class="p4"><span class="s1"><span class="Apple-converted-space">            </span></span><span class="s8">},</span></p>
-<p class="p4"><span class="s1"><span class="Apple-converted-space">            </span></span><span class="s8">{</span><span class="s1"><span class="Apple-converted-space"> </span></span></p>
-<p class="p4"><span class="s1"><span class="Apple-converted-space">                </span>icon</span><span class="s8">:</span><span class="s1"> </span><span class="s9">'fa-compass-drafting'</span><span class="s8">,</span></p>
-<p class="p4"><span class="s1"><span class="Apple-converted-space">                </span>title</span><span class="s8">:</span><span class="s1"> </span><span class="s9">'Plataforma de Marca'</span><span class="s8">,</span></p>
-<p class="p7"><span class="s5"><span class="Apple-converted-space">                </span>details</span><span class="s8">:</span><span class="s5"> </span><span class="s1">'análise dos materiais de comunicação existentes; análise de mídia social, benchmarking com concorrência.'</span></p>
-<p class="p4"><span class="s1"><span class="Apple-converted-space">            </span></span><span class="s8">},</span></p>
-<p class="p4"><span class="s1"><span class="Apple-converted-space">            </span></span><span class="s8">{</span><span class="s1"><span class="Apple-converted-space"> </span></span></p>
-<p class="p4"><span class="s1"><span class="Apple-converted-space">                </span>icon</span><span class="s8">:</span><span class="s1"> </span><span class="s9">'fa-book-heart'</span><span class="s8">,</span></p>
-<p class="p7"><span class="s5"><span class="Apple-converted-space">                </span>title</span><span class="s8">:</span><span class="s5"> </span><span class="s1">'Consolidação de Manifesto Cultural ou Guia de Cultura'</span><span class="s8">,</span></p>
-<p class="p7"><span class="s5"><span class="Apple-converted-space">                </span>details</span><span class="s8">:</span><span class="s5"> </span><span class="s1">'Workshop de cocriação de princípios culturais; design do material; produção textual.'</span></p>
-<p class="p4"><span class="s1"><span class="Apple-converted-space">            </span></span><span class="s8">},</span></p>
-<p class="p4"><span class="s1"><span class="Apple-converted-space">            </span></span><span class="s8">{</span><span class="s1"><span class="Apple-converted-space"> </span></span></p>
-<p class="p4"><span class="s1"><span class="Apple-converted-space">                </span>icon</span><span class="s8">:</span><span class="s1"> </span><span class="s9">'fa-users-gear'</span><span class="s8">,</span></p>
-<p class="p7"><span class="s5"><span class="Apple-converted-space">                </span>title</span><span class="s8">:</span><span class="s5"> </span><span class="s1">'Design de Ritos e Artefatos Culturais'</span><span class="s8">,</span></p>
-<p class="p7"><span class="s5"><span class="Apple-converted-space">                </span>details</span><span class="s8">:</span><span class="s5"> </span><span class="s1">'workshop presencial de 8h para até 30 participantes, 6 sessões de mentorias online por equipe + documentação de 3 manuais de ritos.'</span></p>
-<p class="p4"><span class="s1"><span class="Apple-converted-space">            </span></span><span class="s8">},</span></p>
-<p class="p4"><span class="s1"><span class="Apple-converted-space">            </span></span><span class="s8">{</span><span class="s1"><span class="Apple-converted-space"> </span></span></p>
-<p class="p4"><span class="s1"><span class="Apple-converted-space">                </span>icon</span><span class="s8">:</span><span class="s1"> </span><span class="s9">'fa-arrows-spin'</span><span class="s8">,</span></p>
-<p class="p7"><span class="s5"><span class="Apple-converted-space">                </span>title</span><span class="s8">:</span><span class="s5"> </span><span class="s1">'Otimização de Processos de Comunicação e Endomarketing'</span><span class="s8">,</span></p>
-<p class="p7"><span class="s5"><span class="Apple-converted-space">                </span>details</span><span class="s8">:</span><span class="s5"> </span><span class="s1">'Criação ou revisão de instrumentos, fluxos e cronograma de ações.'</span></p>
-<p class="p4"><span class="s1"><span class="Apple-converted-space">            </span></span><span class="s8">},</span></p>
-<p class="p4"><span class="s1"><span class="Apple-converted-space">            </span></span><span class="s8">{</span><span class="s1"><span class="Apple-converted-space"> </span></span></p>
-<p class="p4"><span class="s1"><span class="Apple-converted-space">                </span>icon</span><span class="s8">:</span><span class="s1"> </span><span class="s9">'fa-route'</span><span class="s8">,</span></p>
-<p class="p7"><span class="s5"><span class="Apple-converted-space">                </span>title</span><span class="s8">:</span><span class="s5"> </span><span class="s1">'Design de Serviços e Experiência do Cliente'</span><span class="s8">,</span></p>
-<p class="p7"><span class="s5"><span class="Apple-converted-space">                </span>details</span><span class="s8">:</span><span class="s5"> </span><span class="s1">'Mapeamento da jornada do cliente, cliente oculto, redesenho, teste e 2 rodadas de ajustes.'</span></p>
-<p class="p4"><span class="s1"><span class="Apple-converted-space">            </span></span><span class="s8">},</span></p>
-<p class="p4"><span class="s1"><span class="Apple-converted-space">            </span></span><span class="s8">{</span><span class="s1"><span class="Apple-converted-space"> </span></span></p>
-<p class="p7"><span class="s5"><span class="Apple-converted-space">                </span>icon</span><span class="s8">:</span><span class="s5"> </span><span class="s1">'fa-person-chalkboard'</span><span class="s8">,</span></p>
-<p class="p7"><span class="s5"><span class="Apple-converted-space">                </span>title</span><span class="s8">:</span><span class="s5"> </span><span class="s1">'Programa de Desenvolvimento de Líderes'</span><span class="s8">,</span></p>
-<p class="p7"><span class="s5"><span class="Apple-converted-space">                </span>details</span><span class="s8">:</span><span class="s5"> </span><span class="s1">'Identificação de necessidades de desenvolvimento, criação da experiência, conteúdos, dinâmicas, materiais.'</span></p>
-<p class="p4"><span class="s1"><span class="Apple-converted-space">            </span></span><span class="s8">},</span></p>
-<p class="p4"><span class="s1"><span class="Apple-converted-space">            </span></span><span class="s8">{</span><span class="s1"><span class="Apple-converted-space"> </span></span></p>
-<p class="p4"><span class="s1"><span class="Apple-converted-space">                </span>icon</span><span class="s8">:</span><span class="s1"> </span><span class="s9">'fa-network-wired'</span><span class="s8">,</span></p>
-<p class="p7"><span class="s5"><span class="Apple-converted-space">                </span>title</span><span class="s8">:</span><span class="s5"> </span><span class="s1">'Criação de Trilhas Online de Aprendizagem'</span><span class="s8">,</span></p>
-<p class="p7"><span class="s5"><span class="Apple-converted-space">                </span>details</span><span class="s8">:</span><span class="s5"> </span><span class="s1">'Elaboração do conteúdo escrito do módulo; Roteirização e gravação do conteúdo; Configuração do conteúdo na plataforma LMS.'</span></p>
-<p class="p4"><span class="s1"><span class="Apple-converted-space">            </span></span><span class="s8">},</span></p>
-<p class="p4"><span class="s1"><span class="Apple-converted-space">            </span></span><span class="s8">{</span><span class="s1"><span class="Apple-converted-space"> </span></span></p>
-<p class="p4"><span class="s1"><span class="Apple-converted-space">                </span>icon</span><span class="s8">:</span><span class="s1"> </span><span class="s9">'fa-people-group'</span><span class="s8">,</span></p>
-<p class="p7"><span class="s5"><span class="Apple-converted-space">                </span>title</span><span class="s8">:</span><span class="s5"> </span><span class="s1">'Facilitação de Workshops Temáticos'</span><span class="s8">,</span></p>
-<p class="p7"><span class="s5"><span class="Apple-converted-space">                </span>details</span><span class="s8">:</span><span class="s5"> </span><span class="s1">'Conheça nosso catálogo de programas prontos para impulsionar a colaboração entre as suas equipes.'</span></p>
-<p class="p4"><span class="s1"><span class="Apple-converted-space">            </span></span><span class="s8">}</span></p>
-<p class="p4"><span class="s1"><span class="Apple-converted-space">        </span></span><span class="s8">];</span></p>
-<p class="p5"><span class="s7"></span><br></p>
-<p class="p6"><span class="s5"><span class="Apple-converted-space">        </span></span><span class="s1">// --- Lógica para Criar e Interagir com os Cards ---</span></p>
-<p class="p4"><span class="s1"><span class="Apple-converted-space">        </span>document</span><span class="s8">.</span><span class="s1">addEventListener</span><span class="s8">(</span><span class="s9">'DOMContentLoaded'</span><span class="s8">,</span><span class="s1"> </span><span class="s12">function</span><span class="s8">()</span><span class="s1"> </span><span class="s8">{</span></p>
-<p class="p4"><span class="s1"><span class="Apple-converted-space">            </span></span><span class="s12">const</span><span class="s1"> grid </span><span class="s8">=</span><span class="s1"> document</span><span class="s8">.</span><span class="s1">getElementById</span><span class="s8">(</span><span class="s9">'services-grid'</span><span class="s8">);</span></p>
-<p class="p5"><span class="s7"></span><br></p>
-<p class="p6"><span class="s5"><span class="Apple-converted-space">            </span></span><span class="s1">// Cria cada card a partir dos dados</span></p>
-<p class="p4"><span class="s1"><span class="Apple-converted-space">            </span>services</span><span class="s8">.</span><span class="s1">forEach</span><span class="s8">(</span><span class="s1">service </span><span class="s8">=&gt;</span><span class="s1"> </span><span class="s8">{</span></p>
-<p class="p4"><span class="s1"><span class="Apple-converted-space">                </span></span><span class="s12">const</span><span class="s1"> cardHTML </span><span class="s8">=</span><span class="s1"> </span><span class="s9">`</span></p>
-<p class="p7"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;div class="card-container h-80 cursor-pointer group"&gt;</span></p>
-<p class="p7"><span class="s1"><span class="Apple-converted-space">                        </span>&lt;div class="card-inner"&gt;</span></p>
-<p class="p7"><span class="s1"><span class="Apple-converted-space">                            </span>&lt;!-- Frente do Card --&gt;</span></p>
-<p class="p7"><span class="s1"><span class="Apple-converted-space">                            </span>&lt;div class="card-front bg-white shadow-lg hover:shadow-xl transition-shadow duration-300"&gt;</span></p>
-<p class="p7"><span class="s1"><span class="Apple-converted-space">                                </span>&lt;i class="fa-solid </span><span class="s8">${</span><span class="s5">service</span><span class="s8">.</span><span class="s5">icon</span><span class="s8">}</span><span class="s1"> fa-3x text-cl-pink group-hover:scale-110 transition-transform"&gt;&lt;/i&gt;</span></p>
-<p class="p7"><span class="s1"><span class="Apple-converted-space">                                </span>&lt;h3 class="mt-6 font-bold text-lg text-cl-dark-blue"&gt;</span><span class="s8">${</span><span class="s5">service</span><span class="s8">.</span><span class="s5">title</span><span class="s8">}</span><span class="s1">&lt;/h3&gt;</span></p>
-<p class="p7"><span class="s1"><span class="Apple-converted-space">                                </span>&lt;div class="absolute bottom-4 right-4 text-cl-light-blue group-hover:text-cl-purple transition-colors"&gt;</span></p>
-<p class="p7"><span class="s1"><span class="Apple-converted-space">                                    </span>&lt;i class="fas fa-rotate"&gt;&lt;/i&gt;</span></p>
-<p class="p7"><span class="s1"><span class="Apple-converted-space">                                    </span>&lt;span class="text-xs ml-1"&gt;Clique para ver&lt;/span&gt;</span></p>
-<p class="p7"><span class="s1"><span class="Apple-converted-space">                                </span>&lt;/div&gt;</span></p>
-<p class="p7"><span class="s1"><span class="Apple-converted-space">                            </span>&lt;/div&gt;</span></p>
-<p class="p7"><span class="s1"><span class="Apple-converted-space">                            </span>&lt;!-- Verso do Card --&gt;</span></p>
-<p class="p7"><span class="s1"><span class="Apple-converted-space">                            </span>&lt;div class="card-back bg-cl-purple text-white shadow-lg"&gt;</span></p>
-<p class="p7"><span class="s1"><span class="Apple-converted-space">                                </span>&lt;h4 class="font-bold text-lg mb-4"&gt;</span><span class="s8">${</span><span class="s5">service</span><span class="s8">.</span><span class="s5">title</span><span class="s8">}</span><span class="s1">&lt;/h4&gt;</span></p>
-<p class="p7"><span class="s1"><span class="Apple-converted-space">                                </span>&lt;p class="text-sm"&gt;</span><span class="s8">${</span><span class="s5">service</span><span class="s8">.</span><span class="s5">details</span><span class="s8">.</span><span class="s5">split</span><span class="s8">(</span><span class="s1">';'</span><span class="s8">).</span><span class="s5">join</span><span class="s8">(</span><span class="s1">'&lt;br&gt;• '</span><span class="s8">)}</span><span class="s1">&lt;/p&gt;</span></p>
-<p class="p7"><span class="s1"><span class="Apple-converted-space">                            </span>&lt;/div&gt;</span></p>
-<p class="p7"><span class="s1"><span class="Apple-converted-space">                        </span>&lt;/div&gt;</span></p>
-<p class="p7"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</span></p>
-<p class="p7"><span class="s1"><span class="Apple-converted-space">                </span>`</span><span class="s8">;</span></p>
-<p class="p4"><span class="s1"><span class="Apple-converted-space">                </span>grid</span><span class="s8">.</span><span class="s1">innerHTML </span><span class="s8">+=</span><span class="s1"> cardHTML</span><span class="s8">;</span></p>
-<p class="p4"><span class="s1"><span class="Apple-converted-space">            </span></span><span class="s8">});</span></p>
-<p class="p5"><span class="s7"></span><br></p>
-<p class="p6"><span class="s5"><span class="Apple-converted-space">            </span></span><span class="s1">// Adiciona o evento de clique para virar os cards</span></p>
-<p class="p4"><span class="s1"><span class="Apple-converted-space">            </span></span><span class="s12">const</span><span class="s1"> cards </span><span class="s8">=</span><span class="s1"> document</span><span class="s8">.</span><span class="s1">querySelectorAll</span><span class="s8">(</span><span class="s9">'.card-container'</span><span class="s8">);</span></p>
-<p class="p4"><span class="s1"><span class="Apple-converted-space">            </span>cards</span><span class="s8">.</span><span class="s1">forEach</span><span class="s8">(</span><span class="s1">card </span><span class="s8">=&gt;</span><span class="s1"> </span><span class="s8">{</span></p>
-<p class="p4"><span class="s1"><span class="Apple-converted-space">                </span>card</span><span class="s8">.</span><span class="s1">addEventListener</span><span class="s8">(</span><span class="s9">'click'</span><span class="s8">,</span><span class="s1"> </span><span class="s8">()</span><span class="s1"> </span><span class="s8">=&gt;</span><span class="s1"> </span><span class="s8">{</span></p>
-<p class="p4"><span class="s1"><span class="Apple-converted-space">                    </span>card</span><span class="s8">.</span><span class="s1">classList</span><span class="s8">.</span><span class="s1">toggle</span><span class="s8">(</span><span class="s9">'is-flipped'</span><span class="s8">);</span></p>
-<p class="p4"><span class="s1"><span class="Apple-converted-space">                </span></span><span class="s8">});</span></p>
-<p class="p4"><span class="s1"><span class="Apple-converted-space">            </span></span><span class="s8">});</span></p>
-<p class="p4"><span class="s1"><span class="Apple-converted-space">        </span></span><span class="s8">});</span></p>
-<p class="p1"><span class="s5"><span class="Apple-converted-space">    </span></span><span class="s3">&lt;/</span><span class="s1">script</span><span class="s3">&gt;</span></p>
-<p class="p1"><span class="s3">&lt;/</span><span class="s1">body</span><span class="s3">&gt;</span></p>
-<p class="p1"><span class="s3">&lt;/</span><span class="s1">html</span><span class="s3">&gt;</span></p>
-<p class="p5"><span class="s7"></span><br></p>
-<p class="p5"><span class="s7"></span><br></p>
-<p class="p5"><span class="s7"></span><br></p>
+<body class="text-cl-dark-blue antialiased">
+
+    <!-- Cabeçalho -->
+    <header class="bg-white shadow-sm sticky top-0 z-50">
+        <nav class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <div>
+                <!-- IMPORTANTE: Substitua 'LOGO CULTURE LABS.png' pelo link público do seu logo -->
+                <img src="https://i.imgur.com/973nS0P.png" alt="Logo Culture Labs" class="h-10">
+            </div>
+            <div class="hidden md:flex space-x-8">
+                <a href="#" class="text-gray-600 hover:text-cl-purple transition-colors">Início</a>
+                <a href="#" class="text-cl-purple font-bold">Serviços</a>
+                <a href="#" class="text-gray-600 hover:text-cl-purple transition-colors">Sobre Nós</a>
+                <a href="#" class="text-gray-600 hover:text-cl-purple transition-colors">Contato</a>
+            </div>
+            <div class="md:hidden">
+                <button class="text-cl-dark-blue">
+                    <i class="fas fa-bars fa-xl"></i>
+                </button>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Conteúdo Principal -->
+    <main class="container mx-auto px-6 py-12 md:py-20">
+        <!-- Seção de Título -->
+        <section class="text-center max-w-4xl mx-auto">
+            <h1 class="text-4xl md:text-5xl font-bold text-cl-dark-blue leading-tight">Nosso Portfólio de Serviços</h1>
+            <p class="mt-4 text-lg text-gray-700">Nossos serviços unem estratégia de marca, design cultural e desenvolvimento de talentos para aumentar a geração de valor do seu negócio, de dentro para fora.</p>
+            <p class="mt-4 text-gray-600">Na Culture Labs, nós desenvolvemos marcas que vivem sua promessa, culturas que fazem o trabalho fluir e experiências de aprendizagem que promovem a inovação constante.</p>
+        </section>
+
+        <!-- Catálogo de Serviços - Grade de Cards -->
+        <section class="mt-16">
+            <div id="services-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+                <!-- Os cards serão inseridos aqui pelo JavaScript -->
+            </div>
+        </section>
+    </main>
+
+    <!-- Rodapé -->
+    <footer class="bg-cl-dark-blue text-white mt-20">
+        <div class="container mx-auto px-6 py-8 text-center">
+            <p>&copy; 2024 Culture Labs. Todos os direitos reservados.</p>
+        </div>
+    </footer>
+
+
+    <script>
+        // --- Dados dos Serviços ---
+        const services = [
+            { 
+                icon: 'fa-magnifying-glass-chart',
+                title: 'Investigação Cultural e Mapeamento Organizacional',
+                details: 'assessment online personalizado; entrevistas; grupos focais; e análise de documentos internos e relatórios.' 
+            },
+            { 
+                icon: 'fa-compass-drafting',
+                title: 'Plataforma de Marca',
+                details: 'análise dos materiais de comunicação existentes; análise de mídia social, benchmarking com concorrência.'
+            },
+            { 
+                icon: 'fa-book-heart',
+                title: 'Consolidação de Manifesto Cultural ou Guia de Cultura',
+                details: 'Workshop de cocriação de princípios culturais; design do material; produção textual.'
+            },
+            { 
+                icon: 'fa-users-gear',
+                title: 'Design de Ritos e Artefatos Culturais',
+                details: 'workshop presencial de 8h para até 30 participantes, 6 sessões de mentorias online por equipe + documentação de 3 manuais de ritos.'
+            },
+            { 
+                icon: 'fa-arrows-spin',
+                title: 'Otimização de Processos de Comunicação e Endomarketing',
+                details: 'Criação ou revisão de instrumentos, fluxos e cronograma de ações.'
+            },
+            { 
+                icon: 'fa-route',
+                title: 'Design de Serviços e Experiência do Cliente',
+                details: 'Mapeamento da jornada do cliente, cliente oculto, redesenho, teste e 2 rodadas de ajustes.'
+            },
+            { 
+                icon: 'fa-person-chalkboard',
+                title: 'Programa de Desenvolvimento de Líderes',
+                details: 'Identificação de necessidades de desenvolvimento, criação da experiência, conteúdos, dinâmicas, materiais.'
+            },
+            { 
+                icon: 'fa-network-wired',
+                title: 'Criação de Trilhas Online de Aprendizagem',
+                details: 'Elaboração do conteúdo escrito do módulo; Roteirização e gravação do conteúdo; Configuração do conteúdo na plataforma LMS.'
+            },
+            { 
+                icon: 'fa-people-group',
+                title: 'Facilitação de Workshops Temáticos',
+                details: 'Conheça nosso catálogo de programas prontos para impulsionar a colaboração entre as suas equipes.'
+            }
+        ];
+
+        // --- Lógica para Criar e Interagir com os Cards ---
+        document.addEventListener('DOMContentLoaded', function() {
+            const grid = document.getElementById('services-grid');
+
+            // Cria cada card a partir dos dados
+            services.forEach(service => {
+                const cardHTML = `
+                    <div class="card-container h-80 cursor-pointer group">
+                        <div class="card-inner">
+                            <!-- Frente do Card -->
+                            <div class="card-front bg-white shadow-lg hover:shadow-xl transition-shadow duration-300">
+                                <i class="fa-solid ${service.icon} fa-3x text-cl-pink group-hover:scale-110 transition-transform"></i>
+                                <h3 class="mt-6 font-bold text-lg text-cl-dark-blue">${service.title}</h3>
+                                <div class="absolute bottom-4 right-4 text-cl-light-blue group-hover:text-cl-purple transition-colors">
+                                    <i class="fas fa-rotate"></i>
+                                    <span class="text-xs ml-1">Clique para ver</span>
+                                </div>
+                            </div>
+                            <!-- Verso do Card -->
+                            <div class="card-back bg-cl-purple text-white shadow-lg">
+                                <h4 class="font-bold text-lg mb-4">${service.title}</h4>
+                                <p class="text-sm">${service.details.split(';').join('<br>• ')}</p>
+                            </div>
+                        </div>
+                    </div>
+                `;
+                grid.innerHTML += cardHTML;
+            });
+
+            // Adiciona o evento de clique para virar os cards
+            const cards = document.querySelectorAll('.card-container');
+            cards.forEach(card => {
+                card.addEventListener('click', () => {
+                    card.classList.toggle('is-flipped');
+                });
+            });
+        });
+    </script>
 </body>
 </html>
+
+
+
